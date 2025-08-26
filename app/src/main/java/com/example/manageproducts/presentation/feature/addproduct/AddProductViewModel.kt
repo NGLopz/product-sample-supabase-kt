@@ -30,7 +30,8 @@ class AddProductViewModel @Inject constructor(
         viewModelScope.launch {
             _isLoading.value = true
             val product = Product(
-                id = UUID.randomUUID().toString(),
+                id = -1,
+                uuId = "",
                 name = name,
                 price = price,
             )

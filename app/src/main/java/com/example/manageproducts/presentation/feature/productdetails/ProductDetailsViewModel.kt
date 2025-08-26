@@ -72,11 +72,11 @@ class ProductDetailsViewModel @Inject constructor(
         viewModelScope.launch {
             updateProductUseCase.execute(
                 UpdateProductUseCase.Input(
-                    id = _product.value?.id ?: "",
+                    id = _product.value?.uuId ?: "",
                     price = _price.value,
                     name = _name.value,
                     imageFile = image,
-                    imageName = "image_${_product.value?.id}",
+                    imageName = "image_${_product.value?.uuId}",
                 )
             )
         }

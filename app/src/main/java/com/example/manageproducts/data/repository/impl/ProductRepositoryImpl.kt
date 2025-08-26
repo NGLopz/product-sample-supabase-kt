@@ -18,7 +18,7 @@ class ProductRepositoryImpl @Inject constructor(
                 name = product.name,
                 price = product.price,
             )
-            postgrest["products"].insert(productDto)
+            postgrest["Products"].insert(productDto)
             true
         } catch (e: java.lang.Exception) {
             throw e
@@ -26,22 +26,22 @@ class ProductRepositoryImpl @Inject constructor(
     }
 
     override suspend fun getProducts(): List<ProductDto>? {
-        val result = postgrest["products"]
+        val result = postgrest["Products"]
             .select().decodeList<ProductDto>()
         return result
     }
 
 
     override suspend fun getProduct(id: String): ProductDto {
-        return postgrest["products"].select {
+        return postgrest["Products"].select {
             filter {
-                eq("id", id)
+                eq("uuId", id)
             }
         }.decodeSingle<ProductDto>()
     }
 
-    override suspend fun deleteProduct(id: String) {
-        postgrest["products"].delete {
+    override suspend fun deleteProduct(id: Int) {
+        postgrest["Products"].delete {
             filter {
                 eq("id", id)
             }
@@ -57,32 +57,40 @@ class ProductRepositoryImpl @Inject constructor(
     ) {
         if (imageFile.isNotEmpty()) {
             val imagePath =
-                storage["Product%20Image"].upload(
+                storage["product_snack_bucket"].upload(
                     path = "$imageName.png",
                     data = imageFile,
                 ).path
-            val imageUrl = storage.from("Product%20Image").publicUrl(imagePath)
-            postgrest["products"].update({
-                set("name", name)
+            //val imageUrl = storage.from("product_snack_bucket").publicUrl(imagePath)
+            val imageUrl = storage.from("product_snack_bucket").publicUrl(imagePath)
+
+
+
+            postgrest["Products"].update({
+                set("product_name", name)
                 set("price", price)
-                set("image", buildImageUrl(imageFileName = imageUrl))
+                set("image", imageUrl)
             }) {
                 filter {
-                    eq("id", id)
+                    eq("uuId", id)
                 }
             }
         } else {
-            postgrest["products"].update({
-                set("name", name)
+            postgrest["Products"].update({
+                set("product_name", name)
                 set("price", price)
             }) {
                 filter {
-                    eq("id", id)
+                    eq("uuId", id)
                 }
             }
         }
     }
 
-    private fun buildImageUrl(imageFileName: String) =
+    private fun buildImageUrla(imageFileName: String) =
         "${BuildConfig.SUPABASE_URL}/storage/v1/object/public/${imageFileName}".replace(" ", "%20")
+
+    private fun buildImageUrl(imagePath: String) =
+        "${BuildConfig.SUPABASE_URL}/storage/v1/object/public/$imagePath".replace(" ", "%20")
+
 }

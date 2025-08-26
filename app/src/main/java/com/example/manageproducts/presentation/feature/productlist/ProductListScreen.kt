@@ -139,7 +139,7 @@ fun ProductListScreen(
                                         onClick = {
                                             navController.navigate(
                                                 ProductDetailsDestination.createRouteWithParam(
-                                                    item.id
+                                                    item.uuId
                                                 )
                                             )
                                         },

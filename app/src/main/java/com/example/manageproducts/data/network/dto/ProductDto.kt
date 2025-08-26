@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ProductDto(
 
-    @SerialName("name")
+    @SerialName("product_name")
     val name: String,
 
     @SerialName("price")
@@ -16,5 +16,8 @@ data class ProductDto(
     val image: String? = "",
 
     @SerialName("id")
-    val id: String? = "",
+    val id: Int = -1,
+
+    @SerialName("uuId")
+    val uuId: String = "",
 )
