@@ -30,10 +30,9 @@ class AddProductViewModel @Inject constructor(
         viewModelScope.launch {
             _isLoading.value = true
             val product = Product(
-                id = -1,
-                uuId = "",
+                uuid = "",
                 name = name,
-                price = price,
+                indActive = true
             )
             when (val result =
                 createProductUseCase.execute(CreateProductUseCase.Input(product = product))) {

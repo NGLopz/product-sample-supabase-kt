@@ -12,11 +12,9 @@ class GetProductDetailsUseCaseImpl @Inject constructor(
         val result = productRepository.getProduct(input.id)
         return GetProductDetailsUseCase.Output.Success(
             data = Product(
-                id = result.id,
+                uuid = result.uuid,
                 name = result.name,
-                price = result.price,
-                image = result.image ?: "",
-                uuId = result.uuId
+                indActive = result.indActive
             )
         )
     }

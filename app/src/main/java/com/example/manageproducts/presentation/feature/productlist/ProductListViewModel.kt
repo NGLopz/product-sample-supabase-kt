@@ -48,7 +48,7 @@ class ProductListViewModel @Inject constructor(
             _productList.emit(newList.toList())
 
             // Call api to remove
-            deleteProductUseCase.execute(DeleteProductUseCase.Input(productId = product.id))
+            deleteProductUseCase.execute(DeleteProductUseCase.Input(productId = product.uuid))
             // Then fetch again
             getProducts()
         }

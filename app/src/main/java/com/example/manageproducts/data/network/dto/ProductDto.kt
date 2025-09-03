@@ -5,19 +5,12 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class ProductDto(
+    @SerialName("uuid")
+    val uuid: String = "",
 
-    @SerialName("product_name")
+    @SerialName("nombre")
     val name: String,
 
-    @SerialName("price")
-    val price: Double,
-
-    @SerialName("image")
-    val image: String? = "",
-
-    @SerialName("id")
-    val id: Int = -1,
-
-    @SerialName("uuId")
-    val uuId: String = "",
+    @SerialName("indActivo")
+    val indActive: Boolean,
 )

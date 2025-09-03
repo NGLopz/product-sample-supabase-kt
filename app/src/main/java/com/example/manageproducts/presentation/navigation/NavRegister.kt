@@ -4,6 +4,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.example.manageproducts.presentation.feature.addproduct.AddProductScreen
+import com.example.manageproducts.presentation.feature.blank.BlankScreen
 import com.example.manageproducts.presentation.feature.signin.SignInScreen
 import com.example.manageproducts.presentation.feature.productdetails.ProductDetailsScreen
 import com.example.manageproducts.presentation.feature.productlist.ProductListScreen
@@ -11,6 +12,11 @@ import com.example.manageproducts.presentation.feature.signin.SignInSuccessScree
 import com.example.manageproducts.presentation.feature.signup.SignUpScreen
 
 fun NavGraphBuilder.navRegistration(navController: NavController) {
+
+    composable(BlankDestination.route) {
+        BlankScreen()
+    }
+
     composable(ProductListDestination.route) {
         ProductListScreen(
             navController = navController

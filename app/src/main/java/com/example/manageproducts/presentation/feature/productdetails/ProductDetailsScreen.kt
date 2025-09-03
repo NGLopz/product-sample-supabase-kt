@@ -47,38 +47,12 @@ fun ProductDetailsScreen(
 ) {
     val snackBarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
+    val name = viewModel.name.collectAsState(initial = "")
+    val price = viewModel.price.collectAsState(initial = 0.0)
+    var imageUrl = Uri.parse(viewModel.imageUrl.collectAsState(initial = "").value)
+    val contentResolver = LocalContext.current.contentResolver
 
-    Scaffold(
-        snackbarHost = { SnackbarHost(snackBarHostState) },
-        topBar = {
-            TopAppBar(
-                navigationIcon = {
-                    IconButton(onClick = {
-                        navController.navigateUp()
-                    }) {
-                        Icon(
-                            imageVector = Icons.Filled.ArrowBack,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimary
-                        )
-                    }
-                },
-                backgroundColor = MaterialTheme.colorScheme.primary,
-                title = {
-                    Text(
-                        text = stringResource(R.string.product_details_text_screen_title),
-                        color = MaterialTheme.colorScheme.onPrimary,
-                    )
-                },
-            )
-        }
-    ) {
-        val name = viewModel.name.collectAsState(initial = "")
-        val price = viewModel.price.collectAsState(initial = 0.0)
-        var imageUrl = Uri.parse(viewModel.imageUrl.collectAsState(initial = "").value)
-        val contentResolver = LocalContext.current.contentResolver
-
-        Column(
+    Column(
             modifier = modifier
                 .padding(16.dp)
                 .fillMaxSize()
@@ -177,7 +151,7 @@ fun ProductDetailsScreen(
 
         }
 
-    }
+
 }
 
 

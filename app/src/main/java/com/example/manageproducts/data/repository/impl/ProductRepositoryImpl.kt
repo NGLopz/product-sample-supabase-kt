@@ -4,6 +4,8 @@ import com.example.manageproducts.BuildConfig
 import com.example.manageproducts.data.network.dto.ProductDto
 import com.example.manageproducts.data.repository.ProductRepository
 import com.example.manageproducts.domain.model.Product
+import com.example.manageproducts.utils.TableNames
+import com.example.manageproducts.utils.TableSchemas
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.storage.Storage
 import javax.inject.Inject
@@ -16,9 +18,9 @@ class ProductRepositoryImpl @Inject constructor(
         return try {
             val productDto = ProductDto(
                 name = product.name,
-                price = product.price,
+                indActive = true
             )
-            postgrest["Products"].insert(productDto)
+            postgrest.from(TableSchemas.MAESTRO,TableNames.PRODUCTOS).insert(productDto)
             true
         } catch (e: java.lang.Exception) {
             throw e
@@ -26,24 +28,25 @@ class ProductRepositoryImpl @Inject constructor(
     }
 
     override suspend fun getProducts(): List<ProductDto>? {
-        val result = postgrest["Products"]
+        val result = postgrest.from(TableSchemas.MAESTRO,TableNames.PRODUCTOS)
             .select().decodeList<ProductDto>()
         return result
     }
 
 
     override suspend fun getProduct(id: String): ProductDto {
-        return postgrest["Products"].select {
+        return postgrest.from(TableSchemas.MAESTRO,TableNames.PRODUCTOS)
+            .select {
             filter {
-                eq("uuId", id)
+                eq("uuid", id)
             }
         }.decodeSingle<ProductDto>()
     }
 
-    override suspend fun deleteProduct(id: Int) {
-        postgrest["Products"].delete {
+    override suspend fun deleteProduct(id: String) {
+        postgrest.from(TableSchemas.MAESTRO,TableNames.PRODUCTOS).delete {
             filter {
-                eq("id", id)
+                eq("uuid", id)
             }
         }
     }
@@ -66,7 +69,7 @@ class ProductRepositoryImpl @Inject constructor(
 
 
 
-            postgrest["Products"].update({
+            postgrest.from(TableSchemas.MAESTRO,TableNames.PRODUCTOS).update({
                 set("product_name", name)
                 set("price", price)
                 set("image", imageUrl)
@@ -76,7 +79,7 @@ class ProductRepositoryImpl @Inject constructor(
                 }
             }
         } else {
-            postgrest["Products"].update({
+            postgrest.from(TableSchemas.MAESTRO,TableNames.PRODUCTOS).update({
                 set("product_name", name)
                 set("price", price)
             }) {

@@ -50,8 +50,6 @@ class ProductDetailsViewModel @Inject constructor(
                 is GetProductDetailsUseCase.Output.Success -> {
                     _product.emit(result.data)
                     _name.emit(result.data.name)
-                    _price.emit(result.data.price)
-                    _imageUrl.emit(result.data.image)
                 }
                 is GetProductDetailsUseCase.Output.Failure -> {
 
@@ -72,11 +70,11 @@ class ProductDetailsViewModel @Inject constructor(
         viewModelScope.launch {
             updateProductUseCase.execute(
                 UpdateProductUseCase.Input(
-                    id = _product.value?.uuId ?: "",
+                    id = _product.value?.uuid ?: "",
                     price = _price.value,
                     name = _name.value,
                     imageFile = image,
-                    imageName = "image_${_product.value?.uuId}",
+                    imageName = "image_${_product.value?.uuid}",
                 )
             )
         }

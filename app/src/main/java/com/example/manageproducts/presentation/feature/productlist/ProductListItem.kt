@@ -36,7 +36,7 @@ fun ProductListItem(
         ) {
             Image(
                 contentDescription = null,
-                painter = rememberImagePainter(product.image),
+                painter = rememberImagePainter(""),
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .padding(16.dp, 8.dp)
@@ -47,7 +47,7 @@ fun ProductListItem(
                 modifier = modifier.weight(1.0f)
             )
             Text(
-                text = "$${product.price}",
+                text = "$5",
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary
             )

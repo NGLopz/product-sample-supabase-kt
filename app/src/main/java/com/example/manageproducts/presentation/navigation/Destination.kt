@@ -40,3 +40,8 @@ object SignUpDestination: Destination {
     override val route = "signup"
     override val title = "Sign Up"
 }
+
+object BlankDestination : Destination {
+    override val route = "blank"
+    override val title = "Inicio"
+}

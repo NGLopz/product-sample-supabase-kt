@@ -16,11 +16,9 @@ class GetProductsUseCaseImpl @Inject constructor(
             return@withContext result?.let { it ->
                 GetProductsUseCase.Output.Success(data = it.map {
                     Product(
-                        id = it.id,
-                        uuId = it.uuId ,
+                        uuid = it.uuid ,
                         name = it.name,
-                        price = it.price,
-                        image = it.image ?: ""
+                        indActive = it.indActive
                     )
                 })
             } ?: GetProductsUseCase.Output.Failure
