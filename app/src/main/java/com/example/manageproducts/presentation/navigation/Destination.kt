@@ -25,6 +25,7 @@ object ProductDetailsDestination : Destination {
     fun createRouteWithParam(productId: String) = "$route/${productId}"
 }
 
+
 object AddProductDestination : Destination {
     override val route = "add_product"
     override val title = "Add Product"
