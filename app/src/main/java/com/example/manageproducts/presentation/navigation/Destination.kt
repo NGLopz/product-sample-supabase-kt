@@ -45,3 +45,14 @@ object BlankDestination : Destination {
     override val route = "blank"
     override val title = "Inicio"
 }
+
+object FlavorListDestination : Destination {
+    override val route = "flavor_list"
+    override val title = "flavor_list"
+}
+
+
+object AddFlavorDestination : Destination {
+    override val route = "add_flavor"
+    override val title = "Add flavor"
+}

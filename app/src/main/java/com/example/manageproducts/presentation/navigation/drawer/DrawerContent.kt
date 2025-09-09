@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.manageproducts.presentation.navigation.BlankDestination
+import com.example.manageproducts.presentation.navigation.FlavorListDestination
 import com.example.manageproducts.presentation.navigation.ProductListDestination
 
 @Composable
@@ -21,7 +22,7 @@ fun DrawerContent(onDestinationClicked: (String) -> Unit) {
         Text("Menú", modifier = Modifier.padding(16.dp))
         DrawerItem("Inicio", BlankDestination.route, Icons.Default.Home, onDestinationClicked)
         DrawerItem("Productos", ProductListDestination.route, Icons.Default.ShoppingCart, onDestinationClicked)
-//DrawerItem("Sabores", FlavorsDestination.route, Icons.Default.Fastfood, onDestinationClicked)
+        DrawerItem("Sabores", FlavorListDestination.route, Icons.Default.ShoppingCart, onDestinationClicked)
 
     }
 }

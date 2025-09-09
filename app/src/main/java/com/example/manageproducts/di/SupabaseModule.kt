@@ -35,6 +35,8 @@ object SupabaseModule {
                 host = "supabase.com"
             }
             install(Storage)
+
+
         }
     }
 

@@ -70,11 +70,7 @@ fun ProductListScreen(
             }
         ) { padding ->
             Column(modifier = modifier.padding(paddingValues = padding)) {
-                /*androidx.compose.material3.Button(modifier = modifier.fillMaxWidth().padding(20.dp), onClick = {
-                    navController.navigate(AuthenticationDestination.route)
-                }) {
-                    Text("Authentication feature")
-                }*/
+
 
                 val productList = viewModel.productList.collectAsState(initial = listOf()).value
                 if (!productList.isNullOrEmpty()) {

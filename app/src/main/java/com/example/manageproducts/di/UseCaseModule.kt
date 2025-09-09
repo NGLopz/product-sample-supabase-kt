@@ -1,6 +1,10 @@
 package com.example.manageproducts.di
 
 import com.example.manageproducts.domain.usecase.*
+import com.example.manageproducts.domain.usecase.flavors.CreateFlavorUseCase
+import com.example.manageproducts.domain.usecase.flavors.GetFlavorsUseCase
+import com.example.manageproducts.domain.usecase.flavors.impl.CreateFlavorUserCaseImpl
+import com.example.manageproducts.domain.usecase.flavors.impl.GetFlavorsUseCaseImpl
 import com.example.manageproducts.domain.usecase.impl.*
 import dagger.Binds
 import dagger.Module
@@ -34,4 +38,10 @@ abstract class UseCaseModule {
 
     @Binds
     abstract fun bindSignInWithGoogleUseCase(impl: SignInWithGoogleUseCaseImpl): SignInWithGoogleUseCase
+
+    @Binds
+    abstract fun bindGetFlavorsUseCase(impl: GetFlavorsUseCaseImpl): GetFlavorsUseCase
+
+    @Binds
+    abstract fun bindCreateFlavorsUseCase(impl: CreateFlavorUserCaseImpl): CreateFlavorUseCase
 }

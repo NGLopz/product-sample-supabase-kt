@@ -1,5 +1,6 @@
 package com.example.manageproducts.data.repository.impl
 
+import android.util.Log
 import com.example.manageproducts.BuildConfig
 import com.example.manageproducts.data.network.dto.ProductDto
 import com.example.manageproducts.data.repository.ProductRepository
@@ -23,6 +24,7 @@ class ProductRepositoryImpl @Inject constructor(
             postgrest.from(TableSchemas.MAESTRO,TableNames.PRODUCTOS).insert(productDto)
             true
         } catch (e: java.lang.Exception) {
+            Log.i("Error", e.toString())
             throw e
         }
     }

@@ -32,6 +32,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.manageproducts.presentation.navigation.BlankDestination
+import com.example.manageproducts.presentation.navigation.FlavorListDestination
 import com.example.manageproducts.presentation.navigation.ProductDetailsDestination
 import com.example.manageproducts.presentation.navigation.ProductListDestination
 import com.example.manageproducts.presentation.navigation.drawer.DrawerContent
@@ -64,7 +65,8 @@ class MainActivity : ComponentActivity() {
                 val screenTitles = mapOf(
                     BlankDestination.route to "Inicio",
                     ProductListDestination.route to "Productos",
-                    ProductDetailsDestination.route to "Editar producto"
+                    ProductDetailsDestination.route to "Editar producto",
+                    FlavorListDestination.route to "Sabores"
                 )
 
                 val currentTitle = screenTitles[currentDestination?.route] ?: "Bruji Snacks"
@@ -88,8 +90,9 @@ class MainActivity : ComponentActivity() {
                     val currentBackStackEntry by navController.currentBackStackEntryAsState()
                     val currentRoute = currentBackStackEntry?.destination?.route
 
-                    val isRootScreen = currentRoute == BlankDestination.route || currentRoute == ProductListDestination.route
-
+                    val isRootScreen = currentRoute == BlankDestination.route ||
+                                       currentRoute == ProductListDestination.route ||
+                                       currentRoute == FlavorListDestination.route
                     val snackBarHostState = remember { SnackbarHostState() }
                     Scaffold(
                         topBar = {
